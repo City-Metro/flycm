@@ -20,7 +20,7 @@
 const $=i=>document.getElementById(i),CODE={United:'UA','American Airlines':'AA',Southwest:'WN',Delta:'DL','Alaska Airlines':'AS',JetBlue:'B6','Air Canada':'AC',Aeromexico:'AM',WestJet:'WS','British Airways':'BA','Hawaiian Airlines':'HA',Emirates:'EK',Lufthansa:'LH','Cathay Pacific':'CX'};
 const OWN={'DreamPacific Airways':'dp.svg','GlobeStar Airlines':'gs.svg'};
 const src=a=>OWN[a]||CODE[a]&&`https://www.gstatic.com/flights/airline_logos/70px/${CODE[a]}.png`;
-const logo=a=>OWN[a]?`<div class="logo"><img src="${OWN[a]}" alt="${a}"></div>`:src(a)?`<div class="logo"><img src="${src(a)}" alt="">${a}</div>`:`<div class="logo"><span class="txt">${a.split(' ')[0].toUpperCase()}</span>${a}</div>`;
+const logo=a=>src(a)?`<div class="logo"><img src="${src(a)}" alt="">${a}</div>`:`<div class="logo"><span class="txt">${a.split(' ')[0].toUpperCase()}</span>${a}</div>`;
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});
 for(const i of ['d1','d2']){$(i).min=today>DATA.start?today:DATA.start;$(i).value=$(i).min}
 $('city').innerHTML=[...new Set(DATA.flights.map(f=>f[1]))].sort().map(c=>`<option>${c}</option>`).join('');
@@ -54,7 +54,7 @@ function draw(l,name,seat,ref,seq,m){const c=document.createElement('canvas');c.
  const t=(s,X,Y,size=34,col='#1a2540',w=1000)=>{x.fillStyle=col;x.font=`${size>30?800:600} ${size}px ${size>30?"'Public Sans'":'Public Sans'}`;x.fillText(s,X,Y,w)};
  const fld=(k,v,X,Y,s=44,w=190)=>{t(k,X,Y,20,'#6b778c');t(v,X,Y+46,s,undefined,w)};
  box('#fff',0,0,1500,600);box('#0f172a',0,0,1500,110);box('#f2b807',0,110,1500,6);
- const lw=CODE[l.air]?70:175;if(m){box('#fff',32,18,lw+6,76);x.drawImage(m,35,21,lw,70)}
+ const lw=70;if(m){box('#fff',32,18,lw+6,76);x.drawImage(m,35,21,lw,70)}
  t(l.air,m?lw+56:40,70,44,'#fff',720-lw-56);t('Boarding pass',760,68,28,'#fff');x.fillStyle='#f2b807';x.font="400 44px 'Playwrite PL', cursive";x.fillText('fly',1140,72);t('by City Metro',1250,72,24,'#fff');
  const from=l.dep?'FLX':l.city,to=l.dep?l.city:'FLX';
  fld('Passenger',name,40,150,44,680);fld('Booking',ref,760,150);
