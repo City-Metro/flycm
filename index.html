@@ -1,29 +1,30 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>fly by City Metro</title>
-<link href="https://fonts.googleapis.com/css2?family=Playwrite+PL:wght@400&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><div class="top"><span>FLY by City Metro · Lego City, Republic States</span><a href="https://airport.citymetro.xyz/departures.html">Live flight board</a></div>
-<header><a class="brand" href="index.html"><b>fly</b><span>by City Metro<small>Tickets for FLX</small></span></a><button class="icon" id="open" aria-label="Open navigation" aria-expanded="false"><span class="bars"></span></button></header>
-<nav id="nav" aria-label="Site" hidden><button class="icon" id="close" aria-label="Close navigation">×</button><a href="index.html">Book flights</a><a href="airlines.html">Airlines</a><a href="checkin.html">Check-in</a><a href="help.html">Help</a><a href="about.html">About</a><a href="https://airport.citymetro.xyz/">FLX Airport</a></nav><div class="hero"><h1>Every airline at FLX,<br>one ticket counter.</h1></div>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+PL:wght@400&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><div class="gov"><span>An official website of City Metro Transit</span><a href="https://citymetro.xyz"><i>m</i>citymetro.xyz</a></div>
+<header><a class="brand" href="index.html"><b>fly</b>by City Metro</a><button class="icon" id="open" aria-label="Open navigation" aria-expanded="false"><span class="bars"></span></button></header>
+<nav id="nav" aria-label="Site" hidden><button class="icon" id="close" aria-label="Close navigation">×</button><a href="index.html">Book flights</a><a href="airlines.html">Airlines</a><a href="checkin.html">Check-in</a><a href="help.html">Help</a><a href="about.html">About</a><a href="https://airport.citymetro.xyz/">FLX Airport</a><a href="https://airport.citymetro.xyz/parking.html">Parking</a></nav><div class="hero"><h1>Fly FLX</h1><p>Book every airline at Felix Lego City International Airport</p></div>
 <main>
-<form class="box" id="s"><div class="grid">
+<form class="box" id="s"><div class="tabs"><button type="button" aria-pressed="true" data-d="1">From FLX</button><button type="button" aria-pressed="false" data-d="0">To FLX</button></div><input type="hidden" id="dir" value="1"><div class="grid">
 <label>Trip<select id="trip"><option value="ow">One way</option><option value="rt">Round trip</option></select></label>
-<label>Direction<select id="dir"><option value="1">From FLX</option><option value="0">To FLX</option></select></label>
 <label>City<select id="city"></select></label>
 <label>Date<input type="date" id="d1" required></label>
 <label id="retl" hidden>Return date<input type="date" id="d2"></label>
 <label>Cabin<select id="cab"><option>Economy</option><option>Business</option><option>First</option></select></label>
 </div><p style="margin-top:14px"><button>Search flights</button></p></form>
 <div id="out" aria-live="polite"></div></main>
-<footer><div>© 2026 FLY by City Metro. A fictional City Metro service; tickets are not valid for real travel.</div><div>IATA: FLX · ICAO: KFLX</div></footer>
+<footer>For pretend purposes only. Tickets are not valid for real travel. © 2026 City Metro Transit. Not affiliated with any airline or the LEGO Group.<br>Banner photo: <a href="https://commons.wikimedia.org/wiki/File:Washington_Dulles_International_Airport_at_Dusk.jpg">Joe Ravi</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped.</footer>
 <script src="menu.js"></script>
 <script src="data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bwip-js@4.5.1/dist/bwip-js-min.js"></script>
 <script>
 const $=i=>document.getElementById(i),CODE={United:'UA','American Airlines':'AA',Southwest:'WN',Delta:'DL','Alaska Airlines':'AS',JetBlue:'B6','Air Canada':'AC',Aeromexico:'AM',WestJet:'WS','British Airways':'BA','Hawaiian Airlines':'HA',Emirates:'EK',Lufthansa:'LH','Cathay Pacific':'CX'};
-const src=a=>CODE[a]&&`https://www.gstatic.com/flights/airline_logos/70px/${CODE[a]}.png`;
-const logo=a=>src(a)?`<div class="logo"><img src="${src(a)}" alt="">${a}</div>`:`<div class="logo"><span class="txt">${a.split(' ')[0].toUpperCase()}</span>${a}</div>`;
+const OWN={'DreamPacific Airways':'dp.svg','GlobeStar Airlines':'gs.svg'};
+const src=a=>OWN[a]||CODE[a]&&`https://www.gstatic.com/flights/airline_logos/70px/${CODE[a]}.png`;
+const logo=a=>OWN[a]?`<div class="logo"><img src="${OWN[a]}" alt="${a}"></div>`:src(a)?`<div class="logo"><img src="${src(a)}" alt="">${a}</div>`:`<div class="logo"><span class="txt">${a.split(' ')[0].toUpperCase()}</span>${a}</div>`;
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});
 for(const i of ['d1','d2']){$(i).min=today>DATA.start?today:DATA.start;$(i).value=$(i).min}
 $('city').innerHTML=[...new Set(DATA.flights.map(f=>f[1]))].sort().map(c=>`<option>${c}</option>`).join('');
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('dir').value=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('out').innerHTML=''});
 $('trip').onchange=()=>$('retl').hidden=$('trip').value!='rt';
 const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
 let q,legs=[],list=[];
@@ -44,20 +45,20 @@ function pick(i){const f=list[i],a=legs[0];
 const img=u=>new Promise(r=>{if(!u)return r();const m=new Image();m.crossOrigin='anonymous';m.onload=()=>r(m);m.onerror=()=>r();m.src=u});
 async function issue(e){e.preventDefault();const names=$('names').value.split('\n').map(s=>s.trim().toUpperCase()).filter(Boolean).slice(0,6);if(!names.length)return;
  const ref=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
- await document.fonts.load("400 40px 'Playwrite PL'");await document.fonts.load("800 40px 'Barlow Condensed'");await document.fonts.load("600 20px Barlow");
+ await document.fonts.load("400 40px 'Playwrite PL'");await document.fonts.load("800 40px 'Public Sans'");await document.fonts.load("600 20px Public Sans");
  $('out').innerHTML=`<h2>Booking ${ref}</h2><p>Download each pass and bring it to check-in. Nothing is saved, so leaving this page loses them.</p>`;
  let seq=0;for(const l of legs){const m=await img(src(l.air));let row=(q.cab=='First'?1:q.cab=='Business'?5:12)+hash(ref+l.no)%(q.cab=='Economy'?20:3);
   for(let p=0;p<names.length;p++)draw(l,names[p],(row+Math.floor(p/6))+'ABCDEF'[p%6],ref,++seq,m)}}
 function draw(l,name,seat,ref,seq,m){const c=document.createElement('canvas');c.width=1500;c.height=600;const x=c.getContext('2d');
  const box=(col,...r)=>{x.fillStyle=col;x.fillRect(...r)};
- const t=(s,X,Y,size=34,col='#1a2540',w=1000)=>{x.fillStyle=col;x.font=`${size>30?800:600} ${size}px ${size>30?"'Barlow Condensed'":'Barlow'}`;x.fillText(s,X,Y,w)};
+ const t=(s,X,Y,size=34,col='#1a2540',w=1000)=>{x.fillStyle=col;x.font=`${size>30?800:600} ${size}px ${size>30?"'Public Sans'":'Public Sans'}`;x.fillText(s,X,Y,w)};
  const fld=(k,v,X,Y,s=44,w=190)=>{t(k,X,Y,20,'#6b778c');t(v,X,Y+46,s,undefined,w)};
- box('#fff',0,0,1500,600);box('#0a1628',0,0,1500,110);box('#e8a020',0,110,1500,6);
- if(m){box('#fff',32,18,76,76);x.drawImage(m,35,21,70,70)}
- t(l.air,m?126:40,70,44,'#fff',600);t('Boarding pass',760,68,28,'#fff');x.fillStyle='#e8a020';x.font="400 44px 'Playwrite PL', cursive";x.fillText('fly',1140,72);t('by City Metro',1250,72,24,'#fff');
+ box('#fff',0,0,1500,600);box('#0f172a',0,0,1500,110);box('#f2b807',0,110,1500,6);
+ const lw=CODE[l.air]?70:175;if(m){box('#fff',32,18,lw+6,76);x.drawImage(m,35,21,lw,70)}
+ t(l.air,m?lw+56:40,70,44,'#fff',720-lw-56);t('Boarding pass',760,68,28,'#fff');x.fillStyle='#f2b807';x.font="400 44px 'Playwrite PL', cursive";x.fillText('fly',1140,72);t('by City Metro',1250,72,24,'#fff');
  const from=l.dep?'FLX':l.city,to=l.dep?l.city:'FLX';
  fld('Passenger',name,40,150,44,680);fld('Booking',ref,760,150);
- t(from,40,310,76,undefined,420);t('✈',500,305,60,'#1a6bcc');t(to,600,310,76,undefined,450);
+ t(from,40,310,76,undefined,420);t('✈',500,305,60,'#1873b9');t(to,600,310,76,undefined,450);
  const bm=new Date(`2000-01-01T${l.time}Z`);bm.setUTCMinutes(bm.getUTCMinutes()-40);
  [['Flight',l.no],['Date',l.date],[l.dep?'Departs':'Arrives FLX',l.time],[l.dep?'Boarding':'Cabin',l.dep?bm.toISOString().slice(11,16):q.cab]].forEach((f,i)=>fld(...f,40+i*260,360));
  [[l.dep?'Terminal':'Arrival terminal',l.term],[l.dep?'Gate':'Arrival gate',l.gate],['Seat',seat],['Cabin',q.cab]].forEach((f,i)=>fld(...f,40+i*260,470));
